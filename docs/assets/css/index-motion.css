@@ -1,0 +1,764 @@
+/* ==========================================================================
+   BibCycle — Index Motion Styles
+   - Restored Hero blur-rise entrance, subtle paper grain, glass rim & layered
+     pointer parallax (ported from motion-craft.css)
+   - Mission scroll-linked semantic sentence reveal (#mission)
+   - 3-card simultaneous Desktop layout + Mobile single-card switcher with
+     independent 3D flip and layered subtle tilt (#card-showcase)
+   - Unified Lightbox close control (#img-lightbox)
+   ========================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html {
+  background: var(--navy);
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* ── 1. SUBTLE PAPER / FILM GRAIN ── */
+.bc-paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.34;
+  background-size: 200px 200px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.085'/%3E%3C/svg%3E");
+}
+
+/* ── 2. RESTORED HERO ENTRANCE & LAYERED POINTER PARALLAX ── */
+#hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  --px-x: 0;
+  --px-y: 0;
+}
+
+/* Layer 1: Background concentric rings */
+#hero::before {
+  transform: translate(
+    calc(-50% + var(--px-x, 0) * -10px),
+    calc(-50% + var(--px-y, 0) * -5px)
+  );
+}
+
+#hero::after {
+  transform: translate(
+    calc(-50% + var(--px-x, 0) * -18px),
+    calc(-50% + var(--px-y, 0) * -8px)
+  );
+}
+
+@keyframes mcBlurRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes mcSoftRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mcVisualSettle {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fail-safe entrance choreography (runs once on load, never blocks clicks, released via .mc-in) */
+#hero .hero-eyebrow {
+  opacity: 1;
+  animation: mcSoftRise 0.8s var(--ease-out-expo) 0.08s both;
+}
+
+#hero .hero-title {
+  opacity: 1;
+  animation: mcBlurRise 0.95s var(--ease-out-expo) 0.18s both;
+}
+
+#hero .hero-subtitle {
+  opacity: 1;
+  animation: mcSoftRise 0.85s var(--ease-out-expo) 0.34s both;
+}
+
+#hero .hero-anchor {
+  opacity: 1;
+  animation: mcSoftRise 0.85s var(--ease-out-expo) 0.44s both;
+}
+
+#hero .btn-group {
+  opacity: 1;
+  animation: mcSoftRise 0.85s var(--ease-out-expo) 0.54s both;
+}
+
+#hero .hero-received {
+  opacity: 1;
+  animation: mcSoftRise 0.85s var(--ease-out-expo) 0.62s both;
+}
+
+#hero .hero-visual {
+  opacity: 1;
+  animation: mcVisualSettle 1.05s var(--ease-out-expo) 0.28s both;
+}
+
+#hero .mc-in {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Layers 2–4: Phone, Physical Card, Floating Note (preserve base rotations via CSS vars) */
+#hero .hero-phone {
+  transform: translate3d(
+      calc(var(--px-x, 0) * 10px),
+      calc(var(--px-y, 0) * 5px),
+      0
+    )
+    rotate(3deg);
+  will-change: transform;
+}
+
+#hero .hero-card {
+  transform: translate3d(
+      calc(var(--px-x, 0) * 20px),
+      calc(var(--px-y, 0) * 10px),
+      0
+    )
+    rotate(-7deg);
+  will-change: transform;
+}
+
+#hero .hero-visual-note {
+  transform: translate3d(
+    calc(var(--px-x, 0) * 26px),
+    calc(var(--px-y, 0) * 12px),
+    0
+  );
+  will-change: transform;
+}
+
+@media (max-width: 960px) {
+  #hero {
+    min-height: auto;
+  }
+  #hero .hero-phone {
+    transform: rotate(3deg);
+    will-change: auto;
+  }
+  #hero .hero-card {
+    transform: rotate(-7deg);
+    will-change: auto;
+  }
+  #hero .hero-visual-note {
+    transform: translateX(-50%);
+    will-change: auto;
+  }
+}
+
+/* Liquid-glass hairline rim on hero floating note + gentle CTA polish */
+#hero .hero-visual-note {
+  border: none;
+  background: rgba(20, 34, 54, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 18px 42px rgba(5, 13, 27, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+#hero .hero-visual-note::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 210, 127, 0.42) 0%,
+    rgba(255, 255, 255, 0.14) 24%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(255, 255, 255, 0) 58%,
+    rgba(255, 255, 255, 0.12) 82%,
+    rgba(255, 210, 127, 0.34) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+#hero .btn-primary,
+#cta .btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease-out-quint), box-shadow 0.28s ease;
+}
+
+#hero .btn-primary::after,
+#cta .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.38) 49%,
+    transparent 74%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.65s var(--ease-out-quint);
+}
+
+#hero .btn-primary:hover::after,
+#cta .btn-primary:hover::after {
+  transform: translateX(135%);
+}
+
+#hero .btn-primary:active,
+#cta .btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#hero .btn-secondary,
+#cta .btn-secondary {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.28s var(--ease-out-quint), background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+#hero .btn-secondary:hover,
+#cta .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 210, 127, 0.42);
+}
+
+#hero .btn-secondary:active,
+#cta .btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#hero .hero-received {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.28s var(--ease-out-quint);
+}
+
+#hero .hero-received:hover {
+  transform: translateY(-1px);
+}
+
+/* ── 3. MISSION SCROLL-LINKED SEMANTIC TEXT REVEAL (KEPT FROM NEW VERSION) ── */
+#mission .mission-text .bc-m-sent {
+  color: var(--navy);
+}
+
+html.js:not(.anim-off) #mission .mission-text.bc-m-ready .bc-m-sent {
+  transition: color 120ms linear;
+}
+
+/* ── 4. PHYSICAL CARD SHOWCASE — 3-CARD DESKTOP GRID + MOBILE SWITCHER ── */
+#card-showcase .bc-card-showcase-col {
+  width: 100%;
+}
+
+/* Desktop (> 640px): Simultaneous 3-card asymmetric grid (1 portrait left + 2 landscape right) */
+#card-showcase .card-deck-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.67fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+}
+
+#card-showcase .bc-card-item {
+  position: relative;
+  border-radius: 16px;
+  width: 100%;
+}
+
+#card-showcase .bc-card-item--portrait {
+  grid-row: 1 / 3;
+  aspect-ratio: 450 / 788;
+}
+
+#card-showcase .bc-card-item--landscape {
+  aspect-ratio: 788 / 450;
+}
+
+/* Semantic flip button filling card item (sibling to zoom button — zero nested buttons) */
+#card-showcase .bc-card-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 16px;
+  text-align: left;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#card-showcase .bc-card-trigger:focus-visible {
+  outline: 3px solid var(--amber-dark);
+  outline-offset: 4px;
+}
+
+/* Layer 1: Perspective container */
+#card-showcase .bc-card-perspective {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+/* Layer 2: Independent Tilt & Hover Lift wrapper (NEVER overwrites flip transform) */
+#card-showcase .bc-card-tilt {
+  --ct-rx: 0deg;
+  --ct-ry: 0deg;
+  --ct-ty: 0px;
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: translate3d(0, var(--ct-ty), 0) rotateX(var(--ct-rx)) rotateY(var(--ct-ry));
+  transition: transform 0.36s var(--ease-out-quint);
+}
+
+#card-showcase .bc-card-tilt.is-tilting {
+  transition: transform 90ms ease-out;
+}
+
+/* Layer 3: Independent 3D Flip inner (780ms ease-out-quint, exact old feel) */
+#card-showcase .bc-card-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.78s var(--ease-out-quint), box-shadow 0.35s ease;
+  border-radius: 16px;
+  box-shadow: 0 20px 52px rgba(42, 63, 92, 0.16);
+}
+
+#card-showcase .bc-card-item.is-flipped .bc-card-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #card-showcase .bc-card-item:hover .bc-card-inner {
+    box-shadow: 0 28px 64px rgba(42, 63, 92, 0.22);
+  }
+}
+
+/* Layer 4: Front & Back card faces */
+#card-showcase .bc-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#card-showcase .bc-card-face--front {
+  transform: rotateY(0deg);
+}
+
+#card-showcase .bc-card-face--back {
+  transform: rotateY(180deg);
+}
+
+#card-showcase .bc-card-face img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Soft studio sheen across the card surface on hover */
+#card-showcase .bc-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(20, 34, 54, 0.08) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #card-showcase .bc-card-item:hover .bc-card-face::after {
+    opacity: 1;
+  }
+}
+
+/* Subtle bottom-left flip indicator pill */
+#card-showcase .bc-card-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 34, 54, 0.68);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  opacity: 0.86;
+  transition: opacity 0.25s ease;
+}
+
+#card-showcase .bc-card-item:hover .bc-card-badge {
+  opacity: 1;
+}
+
+/* Subtle bottom-right zoom button (sibling to flip button, 44x44 touch hit zone) */
+#card-showcase .bc-card-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 34, 54, 0.68);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+  transition: background 0.2s ease, transform 0.2s var(--ease-out-quint), border-color 0.2s ease;
+}
+
+#card-showcase .bc-card-zoom::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+#card-showcase .bc-card-zoom:hover {
+  background: rgba(20, 34, 54, 0.92);
+  border-color: rgba(255, 210, 127, 0.7);
+  transform: scale(1.08);
+}
+
+#card-showcase .bc-card-zoom:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+#card-showcase .card-deck-hint {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Mobile-only switcher bar (hidden on desktop) */
+#card-showcase .bc-card-mobile-nav {
+  display: none;
+}
+
+#card-showcase .bc-card-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 5. MOBILE CARD EXPERIENCE (<= 640px): SINGLE GENEROUS CARD + SWIPE ── */
+@media (max-width: 640px) {
+  html.js #card-showcase.bc-deck-ready .card-deck-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 432px;
+    padding: 6px 4px;
+    touch-action: pan-y;
+  }
+
+  html.js #card-showcase.bc-deck-ready .bc-card-item {
+    display: none;
+    grid-row: auto;
+    margin: 0 auto;
+  }
+
+  html.js #card-showcase.bc-deck-ready .bc-card-item.is-mobile-active {
+    display: block;
+  }
+
+  /* Generous portrait width (~240px on 390px viewport, scales safely on 320px/360px) */
+  html.js #card-showcase.bc-deck-ready .bc-card-item--portrait {
+    width: min(242px, 68vw);
+    aspect-ratio: 450 / 788;
+  }
+
+  /* Generous landscape width using available horizontal space */
+  html.js #card-showcase.bc-deck-ready .bc-card-item--landscape {
+    width: min(352px, 100%);
+    aspect-ratio: 788 / 450;
+  }
+
+  /* Disable tilt on mobile/touch */
+  #card-showcase .bc-card-tilt {
+    transform: none !important;
+  }
+
+  html.js #card-showcase.bc-deck-ready .bc-card-mobile-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  #card-showcase .bc-card-mobile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  #card-showcase .bc-card-mobile-counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  #card-showcase .bc-card-mobile-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  #card-showcase .bc-card-mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(42, 63, 92, 0.22);
+    background: #fff;
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  #card-showcase .bc-card-mobile-btn:hover {
+    border-color: var(--amber-dark);
+    background: var(--bg);
+  }
+
+  #card-showcase .card-deck-hint {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  /* No-JS mobile fallback keeps all 3 cards readable stacked */
+  html:not(.js) #card-showcase .card-deck-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  html:not(.js) #card-showcase .bc-card-item--portrait {
+    grid-row: auto;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+  html:not(.js) #card-showcase .bc-card-item--landscape {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
+
+/* ── 6. UNIFIED LIGHTBOX CLOSE BUTTON POLISH ── */
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 34, 54, 0.86);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.lightbox-close:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: rgba(20, 34, 54, 0.96);
+}
+
+/* ── 7. REDUCED MOTION & ANIM-OFF ── */
+@media (prefers-reduced-motion: reduce) {
+  #hero .hero-eyebrow,
+  #hero .hero-title,
+  #hero .hero-subtitle,
+  #hero .hero-anchor,
+  #hero .btn-group,
+  #hero .hero-received,
+  #hero .hero-visual {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  #hero::before,
+  #hero::after {
+    transform: translate(-50%, -50%) !important;
+  }
+  #hero .hero-phone {
+    transform: rotate(3deg) !important;
+  }
+  #hero .hero-card {
+    transform: rotate(-7deg) !important;
+  }
+  #hero .hero-visual-note {
+    transform: none !important;
+  }
+  @media (max-width: 960px) {
+    #hero .hero-visual-note {
+      transform: translateX(-50%) !important;
+    }
+  }
+  #hero .btn-primary::after,
+  #cta .btn-primary::after {
+    display: none !important;
+  }
+  #mission .mission-text .bc-m-sent,
+  html.js #mission .mission-text.bc-m-ready .bc-m-sent {
+    color: var(--navy) !important;
+    transition: none !important;
+  }
+  #card-showcase .bc-card-tilt {
+    transform: none !important;
+    transition: none !important;
+  }
+  #card-showcase .bc-card-inner {
+    transition: none !important;
+  }
+}
+
+html.anim-off #hero .hero-eyebrow,
+html.anim-off #hero .hero-title,
+html.anim-off #hero .hero-subtitle,
+html.anim-off #hero .hero-anchor,
+html.anim-off #hero .btn-group,
+html.anim-off #hero .hero-received,
+html.anim-off #hero .hero-visual {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+html.anim-off #mission .mission-text .bc-m-sent {
+  color: var(--navy) !important;
+  transition: none !important;
+}
+
+html.anim-off #card-showcase .bc-card-tilt {
+  transform: none !important;
+  transition: none !important;
+}
+
+html.anim-off #card-showcase .bc-card-inner {
+  transition: none !important;
+}
