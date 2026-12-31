@@ -9,12 +9,12 @@
   ];
 
   var HEART_CHIPS = [
-    { id: 'peace',  'zh-TW': '想要平安',  'zh-CN': '想要平安',  'en': 'Wanting peace' },
+    { id: 'peace',  'zh-TW': '想要平安',  'zh-CN': '想要平安',  'en': 'I need some peace' },
     { id: 'sleep',  'zh-TW': '瞓唔著',    'zh-CN': '睡不着',    'en': 'Can\'t sleep' },
-    { id: 'work',   'zh-TW': '工作壓力大', 'zh-CN': '工作压力大', 'en': 'Heavy work stress' },
+    { id: 'work',   'zh-TW': '工作壓力大', 'zh-CN': '工作压力大', 'en': 'Stress at work' },
     { id: 'tired',  'zh-TW': '好攰',      'zh-CN': '好累',      'en': 'Exhausted' },
     { id: 'worry',  'zh-TW': '有啲擔心',  'zh-CN': '有点担心',  'en': 'A little worried' },
-    { id: 'report', 'zh-TW': '等候報告',  'zh-CN': '等候报告',  'en': 'Waiting on results' },
+    { id: 'report', 'zh-TW': '等候報告',  'zh-CN': '等候报告',  'en': 'Waiting for results' },
     { id: 'rest',   'zh-TW': '想唞吓',    'zh-CN': '想歇一歇',  'en': 'Need a breather' },
     { id: 'family', 'zh-TW': '家人',      'zh-CN': '家人',      'en': 'Family' }
   ];

@@ -314,9 +314,9 @@ function intro(){
       <p class="eyebrow">你和聖經，是怎樣相處的？</p>
       <h1>我的讀經<em>光譜</em></h1>
       <p class="sub">每個人讀聖經的樣子都不一樣</p>
-      <p class="anchor">二十四句話，把光點放在最像自己的位置。兩端都是讀聖經的方式，沒有哪一端比較好。</p>
+      <p class="anchor">讀讀這 24 句話，每次把光點移到最像你的位置。憑平時的習慣選就好，沒有標準答案。</p>
       <div class="row"><button class="btn btn-primary" id="go">開始</button><span class="muted small">約 4 分鐘 · 每題都可以跳過</span></div>
-      <p class="privacy">答案只在這個頁面裡計算，不會上傳，也不會留下紀錄。</p>
+      <p class="privacy">答案只用來在這一頁顯示結果，不會上傳或儲存。</p>
     </div>
     <div class="visual" aria-hidden="true">
       <div class="sample">
@@ -338,7 +338,7 @@ function question(){
     <div class="q-head"><span class="dim-name">${esc(dim.name)}</span><span class="muted small">${dim.L} ⟷ ${dim.R}</span></div>
     <p class="statement">${esc(text)}</p>
     <div class="place">
-      <p class="hint" id="hint">${v===null?"把光點拖到最像你的位置":"光點放好了，可以再移動"}</p>
+      <p class="hint" id="hint">${v===null?"把光點移到最像你的位置":"想改一改？再移動光點就好。"}</p>
       <div class="track" id="track" tabindex="0" role="slider" aria-label="這句話有多像你" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v===null?50:Math.round(v*100)}" aria-valuetext="${v===null?"未放":label(v)}">
         <span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span>
         <span class="dot" id="dot" style="left:${(v??.5)*100}%"></span>
@@ -362,7 +362,7 @@ function question(){
   const set=val=>{
     st.ans[st.step]=val;dot.classList.remove("unplaced");dot.style.left=(val*100)+"%";
     track.setAttribute("aria-valuenow",Math.round(val*100));track.setAttribute("aria-valuetext",label(val));
-    next.disabled=false;hint.textContent="光點放好了，可以再移動";
+    next.disabled=false;hint.textContent="想改一改？再移動光點就好。";
   };
   track.addEventListener("pointerdown",e=>{track.setPointerCapture(e.pointerId);put(e.clientX);
     const mv=ev=>{track.classList.add("dragging");put(ev.clientX)};
@@ -407,8 +407,8 @@ function placesStep(){
   app.innerHTML=`<section class="screen">
     ${pathDots()}
     <span class="dim-name">常去的地方</span>
-    <p class="statement">回想最近讀過的經文，大多在哪裡？</p>
-    <p class="muted small">可以揀一至三個。</p><p class="limit" id="limit">最多揀三個；想換的話，先取消其中一個。</p>
+    <p class="statement">最近讀的經文，大多出自哪些書卷？</p>
+    <p class="muted small">選一至三項。</p><p class="limit" id="limit">已選三項。想換一項，先取消原來的選擇。</p>
     <div class="chips">${PLACES.map(p=>`<button class="chip" data-p="${p}" aria-pressed="${st.places.includes(p)}">${p}</button>`).join("")}</div>
     <div class="nav"><button class="btn-text" id="back">上一題</button>
       <button class="btn btn-primary" id="next">看我的光譜</button></div>
@@ -468,7 +468,7 @@ function result(){
       <div class="card-foot"><span class="brand">Bib<span>Cycle</span> 翼旅</span><span class="q">慢讀聖經 · 走進聖經的那扇門</span></div>
     </article>
     <div class="after">
-      <p class="door">兩端都有人這樣讀聖經。BibCycle 是一個順著讀和隨處打開都可以的地方。</p>
+      <p class="door">下次讀經，想接着上次讀，還是抽一章試試？在翼旅，兩種讀法都可以。</p>
       <div class="share">
         <div class="row"><button class="btn btn-primary" id="dl">下載圖片（PNG）</button><button class="btn-pill" id="again">重新作答</button></div>
         <div class="share-preview" id="preview"><img id="previewImg" alt="我的讀經光譜分享圖"><span class="muted small">如果沒有自動下載，請長按圖片（手機）或按右鍵（電腦）儲存。</span></div>
